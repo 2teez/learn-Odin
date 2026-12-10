@@ -75,8 +75,8 @@ while getopts "${opstring}" opt; do
             ;;
         s)
             file="${OPTARG}"
-            file_ext="file%.*"
-            if ! [[ "file_ext" != "odin" ]]; then
+            file_ext="${file%.*}"
+            if ! [[ "${file_ext}" != "odin" ]]; then
                 echo "compile and run only odin file!"
                 exit 1
             fi
