@@ -7,4 +7,9 @@ main :: proc() {
 	fmt.println(number) // prints 7
 	number = 12
 	fmt.println(number) // prints 12
+	decimal_number := f32(number) // convert int to f32
+	fmt.println(decimal_number)
+	an_deci_number := 3.142 // type f64
+	f32_number: f32 = 3.142
+	fmt.println(an_deci_number, f32_number)
 }
