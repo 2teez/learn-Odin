@@ -12,4 +12,7 @@ main :: proc() {
 	an_deci_number := 3.142 // type f64
 	f32_number: f32 = 3.142
 	fmt.println(an_deci_number, f32_number)
+	// constant
+	DISCIPLES_NUMBER :: 12 // named constant
+	fmt.println(DISCIPLES_NUMBER)
 }
