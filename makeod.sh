@@ -48,13 +48,14 @@ function helper() {
     echo "Avaliable options:"
     echo
     echo "-g:   create generic odin file."
+    echo "-G:   create a generic odin file without compiling or running it."
     echo "-r:   compile and run compiled odin file."
     echo "-s:   compile and run standalone compiled odin file."
     echo "-h:   display this help file."
     exit 1
 }
 
-opstring="g:s:r:h"
+opstring="g:G:s:r:h"
 
 while getopts "${opstring}" opt; do
     case "${opt}" in
@@ -68,6 +69,12 @@ while getopts "${opstring}" opt; do
 
             # run the directory..
             ./"${0}" -r "${folder_name}"
+            ;;
+        G)
+            # make a generic odin file
+            file="${OPTARG}"
+            filename="${file}"
+            make_generic_file "${file}"
             ;;
         r)
             file="${OPTARG}"
