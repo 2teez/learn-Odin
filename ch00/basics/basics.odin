@@ -15,6 +15,13 @@ main :: proc() {
 
 	// calling main2 procedure
 	main2()
+
+	// using arrays
+	arrays := []int{23, 90, 78, 4, -1, 23, 81}
+	cmp := 4
+	for n in arrays {
+		fmt.printfln("%v is bigger than %v is %v", n, cmp, is_bigger_than(n, cmp))
+	}
 }
 
 is_bigger_than :: proc(number: int, compare_to: int) -> bool {
