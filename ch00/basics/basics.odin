@@ -21,6 +21,12 @@ main :: proc() {
 	cmp := 4
 	for n in arrays {
 		fmt.printfln("%v is bigger than %v is %v", n, cmp, is_bigger_than(n, cmp))
+		// delibrately assigning bool result of a condition
+		// in odin programming language
+		condition := is_bigger_than(cmp, n)
+		if condition {
+			fmt.printfln("%v is smaller than %v", n, cmp)
+		}
 	}
 }
 
