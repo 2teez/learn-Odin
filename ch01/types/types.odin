@@ -9,4 +9,13 @@ main :: proc() {
 	}
 
 	fmt.println(rect)
+	// using the struct of person
+	p := Player {
+		position = {5, 2},
+	}
+	print_position(p)
+}
+
+print_position :: proc(e: Entity) {
+	fmt.println(e.position)
 }
