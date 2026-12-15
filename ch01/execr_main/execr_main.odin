@@ -1,7 +1,5 @@
 package execr_main
 
-import "core:fmt"
-
 main :: proc() {
 
 	employees := []Employee {
@@ -14,12 +12,12 @@ main :: proc() {
 	employee_with_highest_salary := employees[STARTER]
 	highest_salary := employee_with_highest_salary.salary
 
- for employee in employees {
-    if employee.salary > highest_salary {
-      employee_with_highest_salary = employee
-      highest_salary = employee.salary
-    }
-}
+ 	for employee in employees {
+    	if employee.salary > highest_salary {
+      		employee_with_highest_salary = employee
+        	highest_salary = employee.salary
+     	}
+  	}
 
 	employee_details(employee_with_highest_salary)
 }
