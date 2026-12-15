@@ -1,5 +1,7 @@
 package execr_main
 
+import "core:fmt"
+
 main :: proc() {
 
 	employees := []Employee {
@@ -20,4 +22,8 @@ main :: proc() {
   	}
 
 	employee_details(employee_with_highest_salary)
+	//
+	rect := Rectangle {1.2, 3.21, 1.5, 6.2}
+	fmt.println(area(rect))
+	fmt.println(perimeter(rect))
 }
