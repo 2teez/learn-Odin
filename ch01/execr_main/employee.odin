@@ -1,5 +1,7 @@
 package execr_main
 
+import "core:fmt"
+
 Employee :: struct {
 	id:               int,
 	name:             string,
