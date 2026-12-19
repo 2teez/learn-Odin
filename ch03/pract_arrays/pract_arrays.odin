@@ -12,6 +12,13 @@ main :: proc() {
 		double_value(&v)
 	}
 	fmt.println(arrays)
+	// use c style of for loop using `len` to get
+	// size of the array iin odin
+	length := len(arrays)
+	for i := 0; i < length; i += 1 {
+		arrays[i] /= 2
+	}
+	fmt.println(arrays)
 }
 
 double_value :: proc(value: ^int) {
