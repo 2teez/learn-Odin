@@ -28,4 +28,9 @@ main :: proc() {
 	append(&arr3, 6)
 	fmt.printfln("len: %v", len(arr3))
 	fmt.println(arr3)
+
+	// empty the fixes dynamic array
+	arr3 = {}
+	fmt.printfln("len: %v", len(arr3))
+	fmt.println(arr3)
 }
