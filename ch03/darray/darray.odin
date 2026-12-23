@@ -1,6 +1,7 @@
 package darray
 
 import "core:fmt"
+import "core:math/rand"
 
 main :: proc() {
 	// declare a dynamic array
@@ -33,6 +34,26 @@ main :: proc() {
 		append(&ada, n)
 	}
 	fmt.println(ada)
+	delete(ada)
+
+	// using context.temp_allocator
+	numbers := make([dynamic]int, context.temp_allocator)
+	for _ in 0 ..< 100 {
+		append(&numbers, rand.int_max(1000))
+	}
+	counter := 0
+	for number in numbers {
+		if counter != 0 && counter % 5 == 0 {
+			fmt.println()
+			counter = 0
+		}
+		if number > 500 {
+			fmt.print(number, " ")
+			counter += 1
+		}
+	}
+	fmt.println()
+	free_all(context.temp_allocator)
 }
 
 Cat :: struct {
