@@ -26,6 +26,13 @@ main :: proc() {
 	cat := make_cat("fluffy", 12)
 	fmt.println(cat^)
 	free(cat)
+	//
+	// using make to make dynamic array
+	ada := make([dynamic]int, 0, 5)
+	for n in 0 ..< 5 {
+		append(&ada, n)
+	}
+	fmt.println(ada)
 }
 
 Cat :: struct {
