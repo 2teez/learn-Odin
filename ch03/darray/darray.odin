@@ -21,4 +21,24 @@ main :: proc() {
 	clear(&darray)
 	fmt.printfln("Length: %v, Capacity: %v", len(darray), cap(darray))
 	delete(darray)
+	//
+	// make a cat
+	cat := make_cat("fluffy", 12)
+	fmt.println(cat^)
+	free(cat)
+}
+
+Cat :: struct {
+	name: string,
+	age:  int,
+}
+
+make_cat :: proc(name: string, age: int) -> ^Cat {
+	// using new to make pointer in odin
+	cat := new(Cat)
+	cat^ = {
+		name = name,
+		age  = age,
+	}
+	return cat
 }
